@@ -1,9 +1,26 @@
-# EDMol
+# EDMol: Electron density image–driven foundation models for organic materials property prediction
 Official PyTorch-based implementation of Paper: **"Electron density image–driven foundation models for organic materials property prediction"**
+[![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?logo=PyTorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+## 📑 Table of Contents
+- [✨ News](#-news)
+- [🧪 Summary](#-summary)
+- [⚙️ Environments](#️-environments)
+- [🚀 Pipeline](#-pipeline)
+  - [Stage 1: ED Image Generate](#stage-1-ed-image-generate)
+  - [Stage 2: ESSOR Descriptor Generate](#stage-2-essor-descriptor-generate)
+  - [Stage 3: Pre-training of EDMol](#stage-3-pre-training-of-edmol)
+  - [Stage 4: Fine-tuning on OPVs and Optical Dataset](#stage-4-finetuning-on-opvs-and-optical-dataset)
+- 
+
+## ✨ News
+**[2025/10/11]** Repository installation completed.
+
+
+## 🧪 Summary
 ![image](assets/EDMol_Fig1.svg)
 
-## News
-**[2025/10/11]** Repository installation completed.
 
 
 ## What is Molecular Electron Density Image?
