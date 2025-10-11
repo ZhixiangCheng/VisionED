@@ -70,7 +70,7 @@ Per-training data can be accessed in following table:
 | Name                | Download link                | Description                                                             |
 | ------------------- |------------------------------|-------------------------------------------------------------------------|
 | Pre-traing data | [200w_ED](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | DFT-computed electron density data. |
-| ESSOR data | [ESSOR.csv](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | 69 quantum descriptors. |
+| ESSOR data | [ESSOR.csv](https://drive.google.com/file/d/1HK3KkdTwxJ58Glw8gejrIChhkm7CsHOl/view?usp=drive_link) | 69 quantum descriptors. |
 
 
 ## Stage1: ED Image Generate
@@ -124,6 +124,37 @@ python data_preprocess/ESSOR/process_ESSOR.py
 
 
 ## Stage3: Pre-training of EDMol
+
+For example, you can use the following command to pretrain EDMol:
+
+```bash
+python pretrain.py \
+--nodes=1 \
+--ngpus_per_node=8 \
+--model_name vit_small_patch16_224 \
+--epochs 50 \
+--batch 128 \
+--lr 5e-3 \
+--ngpu 8 \
+--workers 16 \
+--dataroot ../datasets/pretrain/ \
+--dataset pretrain \
+--log_dir ./logs/
+```
+
+We provide the weight files of the pre-trained EDMol as follows:
+| Name             | Download link                                                                                              | Description                                                  |
+| ---------------- |------------------------------------------------------------------------------------------------------------| ------------------------------------------------------------ |
+| EDMol | [📥Download](https://drive.google.com/file/d/1JethOqU4wcsFWlZxsuQ_ta3TREHPdnqN/view?usp=drive_link) | EDDMol is trained  on 2 million ED oimages |
+
+
+
+
+
+
+## Stage3: Fine-tuning on OPVs and Optical Dataset
+
+
 
 
 
