@@ -150,13 +150,22 @@ We provide the weight files of the pre-trained EDMol as follows:
 
 
 
+## Stage4: Fine-tuning on OPVs and Optical Dataset
 
+All downstream task ED images data is publicly accessible:
 
-## Stage3: Fine-tuning on OPVs and Optical Dataset
+| Benchmarks | #Datasets | #Task | Links                                                        |
+| ---------- | --------- | ----- | ------------------------------------------------------------ |
+| OPEP2       | 4        | 1     | [[OneDrive](https://drive.google.com/file/d/1ZdmsRdoL9xly31wxSb1UnUHyKkZdD2j5/view?usp=drive_link)] |
+| HOPV15      | 4        | 1     | [[OneDrive](https://drive.google.com/file/d/1b5XTuM9RYkuByqPQze5N7Nu2nHRO44vl/view?usp=drive_link)] |
+| Deep4Chem   | 4        | 1     | [[OneDrive](https://drive.google.com/file/d/1j3sheTmhjESQJbfKWMLEH02XArfWFVMk/view?usp=drive_link)] |
 
+For example, you can use the following command to finetune EDMol:
 
-
-
+```bash
+# run on OPEP2 dataset
+python finetune_opep2.py --dataroot ./datasets/finetune/pce/OPEP2 --dataset OPEP2 --labe Jsc --batch 16 --lr 5e-03 --epochs 25 --arch arch1 --resume ./ckpts/prerain/EDMol.pth --task_type regression --seed 0 --runseed 0
+```
 
 
 # Acknowledge
