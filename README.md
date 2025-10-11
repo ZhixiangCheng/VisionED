@@ -69,13 +69,13 @@ Author Note: Inspired by the foundational principle of density functional theory
 We use RDKiT[<sup>1</sup>](#ref1) to generate a 3D conformation for each molecule if the molecules do not have a conformation.
 
 #### 2. Generating ED and ESP cube
-You can use psi4 to generate ED and ESP cube.
+You can use Psi4 to generate ED and ESP cube.
 run command to get ED and ESP cube:
 ```bash
 python data_preprocess/psi4/ed_generated_psi4.py
 ```
 
-You can also use xtb and PyMol to get ED image.
+You can also use xtb and Multiwfn to get ED image.
 ```bash
 python data_preprocess/ESSOR/smiles2ed.py
 ```
@@ -84,6 +84,9 @@ python data_preprocess/ESSOR/smiles2ed.py
 We use PyMOL[<sup>2</sup>](#ref2) to render ED image. You can get it for free from [the link](https://pymol.org/2/).
 
 The ED images constructed by EDMol is as follows:
+```bash
+python data_preprocess/ESSOR/smiles2ed.py
+```
 
 <details>
   <summary>Click here to watch the ED images!</summary>
@@ -91,3 +94,18 @@ The ED images constructed by EDMol is as follows:
 | <img src="./assets/demo/1.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/2.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/3.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/4.png" alt="" style="width: 224px;height: 224px;"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 </details>
+
+
+# Acknowledge
+
+We would like to thank you for the following useful tools or data:
+
+<div id="ref1">[1] Landrum G. RDKit: A software suite for cheminformatics, computational chemistry, and predictive modeling[J]. Greg Landrum, 2013, 8: 31.</div>
+
+<div id="ref2">[2] DeLano W L. Pymol: An open-source molecular graphics tool[J]. CCP4 Newsl. Protein Crystallogr, 2002, 40(1): 82-92.</div>
+
+<div id="ref3">[3] D. G. A. Smith. PSI4 1.4: Open-source software for high-throughput quantum chemistry[J]. The Journal of chemical physics, 2020, 152(18).</div>
+
+<div id="ref4">[4] Bannwarth C. GFN2-xTB—An accurate and broadly parametrized self-consistent tight-binding quantum chemical method with multipole electrostatics and density-dependent dispersion contributions[J]. Journal of chemical theory and computation, 2019, 15(3): 1652-1671. </div>
+
+<div id="ref5">[5] Lu T. Multiwfn: A multifunctional wavefunction analyzer[J]. Journal of computational chemistry, 2012, 33(5): 580-592.</div>
