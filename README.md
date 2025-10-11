@@ -69,13 +69,13 @@ Author Note: Inspired by the foundational principle of density functional theory
 We use RDKiT[<sup>1</sup>](#ref1) to generate a 3D conformation for each molecule if the molecules do not have a conformation.
 
 #### 2. Generating ED and ESP cube
-You can use Psi4[<sup>1</sup>](#ref3) to generate ED and ESP cube.
+You can use Psi4[<sup>3</sup>](#ref3) to generate ED and ESP cube.
 run command to get ED and ESP cube:
 ```bash
 python data_preprocess/psi4/ed_generated_psi4.py
 ```
 
-You can also use xtb[<sup>1</sup>](#ref4) and Multiwfn[<sup>1</sup>](#ref5) to get ED image.
+You can also use xtb[<sup>4</sup>](#ref4) and Multiwfn[<sup>5</sup>](#ref5) to get ED image.
 ```bash
 python data_preprocess/ESSOR/smiles2ed.py
 ```
