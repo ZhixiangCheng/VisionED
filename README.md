@@ -61,6 +61,18 @@ pip install torch-geometric==1.6.0
 pip install dgl-cu116
 ```
 
+
+
+## 🚀 Pipeline
+
+All EDMol data can be accessed in following table:
+
+| Name                | Download link                | Description                                                             |
+| ------------------- |------------------------------|-------------------------------------------------------------------------|
+| Pre-traing data | 200w_ED](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | You can download the pre-training ED files. |
+| ESSOR data | ESSOR.csv](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | You can download the ESSOR files. |
+
+
 ## Stage1: ED Image Generate
 
 Author Note: Inspired by the foundational principle of density functional theory (DFT), that the ground-state electron density uniquely determines all properties of a molecule—we propose a novel representation: the electron density (ED) image. Rather than relying solely on atomic coordinates or handcrafted features, the ED image directly encodes the quantum distribution of electrons in three-dimensional space, providing a rich, physically grounded view of molecular behavior. This formulation allows deep learning models to access fine-grained electronic information, such as charge localization, polarity, and orbital interactions, which are critical for predicting functional properties of organic materials.
@@ -109,6 +121,11 @@ The rest are computed using Multiwfn, an open-source wavefunction analysis tool 
 python data_preprocess/ESSOR/computer_ESSOR.py
 python data_preprocess/ESSOR/process_ESSOR.py
 ```
+
+
+## Stage3: Pre-training of EDMol
+
+
 
 
 # Acknowledge
