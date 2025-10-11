@@ -20,6 +20,13 @@ Official PyTorch-based implementation of Paper: **"Electron density image–driv
 
 
 ## 🧪 Summary
+In this work, we establish ED images as a unified, physically informative representation for organic materials modeling. By capturing electron distributions, ED images enable the model to learn electron-level molecular representations, which can be broadly applied to a variety of property prediction tasks in organic molecules. Building upon ED images, we propose EDMol, a transformer-based framework trained with self-supervised quantum-aware objectives. 
+
+We make four key contributions:
+- **Image-based ED Representation**: We construct a large-scale dataset of 2 million 6-view ED images.
+- **ESSOR Descriptor**: We propose a descriptor set named ESSOR, which encompasses five categories, including **E**lectronic, **S**hape, E**S**P, **O**rbital, and Ene**r**gy.
+- **EDMol**: To fully leverage electron density information at multiple quantum scales, we introduce EDMol. 
+- **Screen on Organic Materials**: EDMol offers practical value in virtual screening of OPV candidates.
 
 <p align="center">
   <img src="assets/EDMol_Fig1.svg" width="800">
