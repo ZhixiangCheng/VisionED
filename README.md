@@ -69,17 +69,19 @@ Author Note: Inspired by the foundational principle of density functional theory
 We use RDKiT[<sup>1</sup>](#ref1) to generate a 3D conformation for each molecule if the molecules do not have a conformation.
 
 #### 2. Generating ED and ESP cube
+You can use psi4 to generate ED and ESP cube.
 run command to get ED and ESP cube:
 ```bash
 python data_preprocess/psi4/ed_generated_psi4.py
 ```
 
-#### 3. Rendering ED image
-We use PyMOL[<sup>2</sup>](#ref2) to render ED image. You can get it for free from [the link](https://pymol.org/2/).
-run command to get ED iamge:
+You can also use xtb and PyMol to get ED image.
 ```bash
 python data_preprocess/ESSOR/smiles2ed.py
 ```
+
+#### 3. Rendering ED image
+We use PyMOL[<sup>2</sup>](#ref2) to render ED image. You can get it for free from [the link](https://pymol.org/2/).
 
 The ED images constructed by EDMol is as follows:
 
