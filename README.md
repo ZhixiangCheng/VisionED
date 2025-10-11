@@ -164,7 +164,18 @@ For example, you can use the following command to finetune EDMol:
 
 ```bash
 # run on OPEP2 dataset
-python finetune_opep2.py --dataroot ./datasets/finetune/pce/OPEP2 --dataset OPEP2 --labe Jsc --batch 16 --lr 5e-03 --epochs 25 --arch arch1 --resume ./ckpts/prerain/EDMol.pth --task_type regression --seed 0 --runseed 0
+python finetune_opep2.py
+--dataroot ./datasets/finetune/pce/OPEP2  \
+--dataset OPEP2  \
+--labe Jsc  \
+--batch 16  \
+--lr 5e-03 \
+--epochs 25 \
+--arch arch1 \
+--resume ./ckpts/prerain/EDMol.pth \
+--task_type regression \
+--seed 0 \
+--runseed 0 \
 ```
 
 
