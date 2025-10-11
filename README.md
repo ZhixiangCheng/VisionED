@@ -69,13 +69,13 @@ Author Note: Inspired by the foundational principle of density functional theory
 We use RDKiT[<sup>1</sup>](#ref1) to generate a 3D conformation for each molecule if the molecules do not have a conformation.
 
 #### 2. Generating ED and ESP cube
-You can use Psi4 to generate ED and ESP cube.
+You can use Psi4[<sup>1</sup>](#ref3) to generate ED and ESP cube.
 run command to get ED and ESP cube:
 ```bash
 python data_preprocess/psi4/ed_generated_psi4.py
 ```
 
-You can also use xtb and Multiwfn to get ED image.
+You can also use xtb[<sup>1</sup>](#ref4) and Multiwfn[<sup>1</sup>](#ref5) to get ED image.
 ```bash
 python data_preprocess/ESSOR/smiles2ed.py
 ```
@@ -83,17 +83,32 @@ python data_preprocess/ESSOR/smiles2ed.py
 #### 3. Rendering ED image
 We use PyMOL[<sup>2</sup>](#ref2) to render ED image. You can get it for free from [the link](https://pymol.org/2/).
 
-The ED images constructed by EDMol is as follows:
 ```bash
 python data_preprocess/ESSOR/smiles2ed.py
 ```
 
+The ED images constructed by EDMol is as follows:
 <details>
   <summary>Click here to watch the ED images!</summary>
 
 | <img src="./assets/demo/1.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/2.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/3.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/4.png" alt="" style="width: 224px;height: 224px;"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 </details>
+
+
+## Stage2: ESSOR Descriptor Generate
+#### 1. Extract from Psi4 output file
+Energy and orbital descriptors are directly extracted from the outputs of Psi4 during DFT calculation.
+```bash
+python data_preprocess/ESSOR/extract_psi4.py
+```
+
+#### 2. Compute by Multiwfn
+The rest are computed using Multiwfn, an open-source wavefunction analysis tool that allows post-processing of quantum chemical data to derive electron density-based, ESP-based, and geometric properties. 
+```bash
+python data_preprocess/ESSOR/computer_ESSOR.py
+python data_preprocess/ESSOR/process_ESSOR.py
+```
 
 
 # Acknowledge
