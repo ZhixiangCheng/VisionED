@@ -46,3 +46,31 @@ The ED images constructed by EDMol is as follows:
 </details>
 
 
+## ⚙️ Environments
+
+#### 1. GPU environment
+
+- **CUDA**: 11.6
+- **OS**: Ubuntu 18.04
+
+
+#### 2. Conda Environment Setup
+```bash
+# Create conda environment
+conda create -n EDMol python=3.9
+conda activate EDMol
+
+# Install dependencies
+pip install rdkit
+pip install torch==1.13.1+cu116 torchvision==0.14.1+cu116 torchaudio==0.13.1 --extra-index-url https://download.pytorch.org/whl/cu116 -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+pip install timm==0.6.12
+pip install tensorboard
+pip install scikit-learn
+pip install setuptools==59.5.0
+pip install pandas
+pip install torch-cluster torch-scatter torch-sparse torch-spline-conv -f https://pytorch-geometric.com/whl/torch-1.13.1%2Bcu116.html
+pip install torch-geometric==1.6.0
+pip install dgl-cu116
+```
+
