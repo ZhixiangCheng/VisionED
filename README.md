@@ -32,19 +32,6 @@ We make four key contributions:
   <img src="assets/EDMol_Fig1.svg" width="800">
 </p>
 
-## ED Image Generate
-
-Author Note: Inspired by the foundational principle of density functional theory (DFT), that the ground-state electron density uniquely determines all properties of a molecule—we propose a novel representation: the electron density (ED) image. Rather than relying solely on atomic coordinates or handcrafted features, the ED image directly encodes the quantum distribution of electrons in three-dimensional space, providing a rich, physically grounded view of molecular behavior. This formulation allows deep learning models to access fine-grained electronic information, such as charge localization, polarity, and orbital interactions, which are critical for predicting functional properties of organic materials.
-
-The ED images constructed by EDMol is as follows:
-
-<details>
-  <summary>Click here to watch the ED images!</summary>
-
-| <img src="./assets/demo/1.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/2.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/3.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/4.png" alt="" style="width: 224px;height: 224px;"> |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-</details>
-
 
 ## ⚙️ Environments
 
@@ -74,3 +61,25 @@ pip install torch-geometric==1.6.0
 pip install dgl-cu116
 ```
 
+## Stage1: ED Image Generate
+
+Author Note: Inspired by the foundational principle of density functional theory (DFT), that the ground-state electron density uniquely determines all properties of a molecule—we propose a novel representation: the electron density (ED) image. Rather than relying solely on atomic coordinates or handcrafted features, the ED image directly encodes the quantum distribution of electrons in three-dimensional space, providing a rich, physically grounded view of molecular behavior. This formulation allows deep learning models to access fine-grained electronic information, such as charge localization, polarity, and orbital interactions, which are critical for predicting functional properties of organic materials.
+
+#### 1. Generating 3D conformation for your data
+We use RDKiT[<sup>1</sup>](#ref1) to generate a 3D conformation for each molecule if the molecules do not have a conformation.
+
+#### 2. Generating ED and ESP cube
+We use PyMOL[<sup>2</sup>](#ref2) to render ED image.You can get it for free from [the link](https://pymol.org/2/).
+
+
+#### 3. Rendering ED image
+
+
+The ED images constructed by EDMol is as follows:
+
+<details>
+  <summary>Click here to watch the ED images!</summary>
+
+| <img src="./assets/demo/1.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/2.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/3.png" alt="" style="width: 224px;height: 224px;"> | <img src="./assets/demo/4.png" alt="" style="width: 224px;height: 224px;"> |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+</details>
