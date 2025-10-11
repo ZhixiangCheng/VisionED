@@ -20,9 +20,10 @@ Official PyTorch-based implementation of Paper: **"Electron density image–driv
 
 
 ## 🧪 Summary
-![image](assets/EDMol_Fig1.svg)
 
-
+<p align="center">
+  <img src="assets/EDMol_Fig1.svg" width="800">
+</p>
 
 ## ED Image Generate
 
