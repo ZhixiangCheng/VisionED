@@ -65,11 +65,11 @@ pip install dgl-cu116
 
 ## 🚀 Pipeline
 
-All EDMol data can be accessed in following table:
+Per-training data can be accessed in following table:
 
 | Name                | Download link                | Description                                                             |
 | ------------------- |------------------------------|-------------------------------------------------------------------------|
-| Pre-traing data | [200w_ED](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | You can download the pre-training ED files. |
+| Pre-traing data | [200w_ED](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | DFT-computed electron density data. |
 | ESSOR data | [ESSOR.csv](https://pan.baidu.com/share/init?surl=VNoN8Uwo5XCyzk7z19X7Rg&pwd=yxy4) | You can download the ESSOR files. |
 
 
