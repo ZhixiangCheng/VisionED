@@ -170,7 +170,7 @@ python finetune_opep2.py --dataroot ./datasets/finetune/pce/OPEP2 --dataset OPEP
 
 # Acknowledge
 
-We would like to thank you for the following useful tools or data:
+We would like to thank you for the following useful tools:
 
 <div id="ref1">[1] Landrum G. RDKit: A software suite for cheminformatics, computational chemistry, and predictive modeling[J]. Greg Landrum, 2013, 8: 31.</div>
 
