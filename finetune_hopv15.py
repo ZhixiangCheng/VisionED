@@ -23,7 +23,7 @@ from tqdm import tqdm
 
 def parse_args():
     # Parse arguments
-    parser = ArgumentParser(description='PyTorch Implementation of EDMol for Fine-Tuning with Step Mode')
+    parser = ArgumentParser(description='PyTorch Implementation of VisionED for Fine-Tuning with Step Mode')
 
     # basic
     parser.add_argument('--dataset', type=str, default="HOPV15", help='dataset name')
@@ -47,7 +47,7 @@ def parse_args():
     parser.add_argument('--start_epoch', default=0, type=int,
                         help='manual epoch number (useful on restarts) (default: 0)')
     parser.add_argument("--batch", type=int, default=16, help="Batch size")
-    parser.add_argument("--resume", type=str, default="~/ckpts/pretrain/EDMol.pth",
+    parser.add_argument("--resume", type=str, default="~/ckpts/pretrain/VisionED.pth",
                         help='Resume training from a path of checkpoint')
     parser.add_argument('--arch', default="arch1", type=str, choices=['arch1', 'arch2', 'arch3', 'arch4', 'arch5'],
                         help='prediction classifier (fine-tuning stage)')
@@ -187,7 +187,7 @@ def load_views_data_list(args, dataroot, filenames, fold):
         test_index, test_acceptor_path_list, test_donor_path_list, test_labels
 
 
-def run_EDMol(args, fold):
+def run_VisionED(args, fold):
     ########################## basic
     os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
@@ -246,25 +246,25 @@ def run_EDMol(args, fold):
 
     ########################## load model
     print("add mlp [{}] for downstream task".format(args.arch))
-    EDMol = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
-    num_features = EDMol.in_features
+    VisionED = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
+    num_features = VisionED.in_features
 
     finetuneClassifier = FinetuneClassifier(in_features=num_features * 2, num_tasks=1, arch=args.arch)
 
 
     # Resume weights
     if args.resume is not None and args.resume != "None":
-        load_flag, resume_desc = load_pretrained_component(EDMol, args.resume, args.model_key, consistency=False,
+        load_flag, resume_desc = load_pretrained_component(VisionED, args.resume, args.model_key, consistency=False,
                                                            logger=None)
         assert load_flag, "error in loading pretrained model {}.".format(args.resume)
         print("[resume description] {}".format(resume_desc))
 
-    model_params_num = cal_torch_model_params(EDMol, unit="M")
-    # print(EDMol)
-    print("EDMol: {}".format(model_params_num))
+    model_params_num = cal_torch_model_params(VisionED, unit="M")
+    # print(VisionED)
+    print("VisionED: {}".format(model_params_num))
 
     # Loss and optimizer
-    optim_params = [{"params": EDMol.parameters()},
+    optim_params = [{"params": VisionED.parameters()},
                     {"params": finetuneClassifier.parameters()}, ]
 
     optimizer = SGD(optim_params, lr=args.lr, momentum=args.momentum, weight_decay=args.weight_decay)
@@ -272,9 +272,9 @@ def run_EDMol(args, fold):
     # model with gpu
     if len(device_ids) > 1:
         print("starting multi-gpu.")
-        EDMol = torch.nn.DataParallel(EDMol, device_ids=device_ids).cuda()
+        VisionED = torch.nn.DataParallel(VisionED, device_ids=device_ids).cuda()
     else:
-        EDMol = EDMol.to(device)
+        VisionED = VisionED.to(device)
         finetuneClassifier = finetuneClassifier.to(device)
 
     ########################## train
@@ -292,7 +292,7 @@ def run_EDMol(args, fold):
     patience = 30
     for epoch in range(args.start_epoch, args.epochs):
         tqdm_train_desc, tqdm_eval_train_desc, tqdm_eval_val_desc, tqdm_eval_test_desc = get_tqdm_desc(args.dataset, epoch)
-        EDMol.train()
+        VisionED.train()
         finetuneClassifier.train()
 
         # ================= train one epoch
@@ -313,7 +313,7 @@ def run_EDMol(args, fold):
 
             sample_num += a_images.shape[0]
 
-            feat1, feat2 = EDMol(a_images), EDMol(d_images)
+            feat1, feat2 = VisionED(a_images), VisionED(d_images)
 
             pair_feat = torch.cat([feat1, feat2], dim=1)
 
@@ -343,7 +343,7 @@ def run_EDMol(args, fold):
                 if not eval_train:
                     train_loss, train_results, train_data_dict = loss, {eval_metric.upper(): "no evaluate"}, None
                 else:
-                    train_loss, train_results, train_data_dict = evaluate_on_video(model=EDMol,
+                    train_loss, train_results, train_data_dict = evaluate_on_video(model=VisionED,
                                                                                    finetuneClassifier=finetuneClassifier,
                                                                                    data_loader=train_dataloader,
                                                                                    criterion=criterion,
@@ -353,7 +353,7 @@ def run_EDMol(args, fold):
                                                                                    return_data_dict=True,
                                                                                    tqdm_desc=tqdm_eval_train_desc)
 
-                test_loss, test_results, test_data_dict = evaluate_on_video(model=EDMol,
+                test_loss, test_results, test_data_dict = evaluate_on_video(model=VisionED,
                                                                             finetuneClassifier=finetuneClassifier,
                                                                             data_loader=test_dataloader,
                                                                             criterion=criterion, device=device,
@@ -381,8 +381,8 @@ def run_EDMol(args, fold):
                     results['final_test_desc'] = test_results
 
                     if args.save_finetune_ckpt == 1:
-                        save_finetune_ckpt(EDMol, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
-                                           "EDMol",  lr_scheduler=None, result_dict=results, logger=None)
+                        save_finetune_ckpt(VisionED, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
+                                           "VisionED",  lr_scheduler=None, result_dict=results, logger=None)
                         save_finetune_ckpt(finetuneClassifier, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
                                            "finetuneClassifier", lr_scheduler=None, result_dict=results, logger=None)
 
@@ -392,9 +392,9 @@ def run_EDMol(args, fold):
                     if early_stop > patience:
                         break
 
-                if isinstance(EDMol, RegMeanStdWrapper):
-                    EDMol.set_train()
-                EDMol.train()
+                if isinstance(VisionED, RegMeanStdWrapper):
+                    VisionED.set_train()
+                VisionED.train()
 
     return results
 
@@ -406,7 +406,7 @@ def main(args):
     for fold in range(1,6):
         print(f"Runing with {args.label}_fold{fold} split")
 
-        results = run_EDMol(args, fold)
+        results = run_VisionED(args, fold)
 
         results_MAE.append(results["final_test_desc"]["MAE"])
         results_RMSE.append(results["final_test_desc"]["RMSE"])
