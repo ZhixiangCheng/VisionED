@@ -23,7 +23,7 @@ from tqdm import tqdm
 
 def parse_args():
     # Parse arguments
-    parser = ArgumentParser(description='PyTorch Implementation of EDMol for Fine-Tuning with Step Mode')
+    parser = ArgumentParser(description='PyTorch Implementation of VisionED for Fine-Tuning with Step Mode')
 
     # basic
     parser.add_argument('--dataset', type=str, default="deep4chem_absorption", help='dataset name')
@@ -45,7 +45,7 @@ def parse_args():
     parser.add_argument('--start_epoch', default=0, type=int,
                         help='manual epoch number (useful on restarts) (default: 0)')
     parser.add_argument("--batch", type=int, default=16, help="Batch size")
-    parser.add_argument("--resume", type=str, default="EDMol_vit_small_patch16_224.pth",
+    parser.add_argument("--resume", type=str, default="VisionED_vit_small_patch16_224.pth",
                         help='Resume training from a path of checkpoint')
     parser.add_argument('--arch', default="arch1", type=str, choices=['arch1', 'arch2', 'arch3', 'arch4', 'arch5'],
                         help='prediction classifier (fine-tuning stage)')
@@ -263,28 +263,28 @@ def main(args):
 
     ########################## load model
     print("add mlp [{}] for downstream task".format(args.arch))
-    EDMol = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
-    num_features = EDMol.in_features
+    VisionED = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
+    num_features = VisionED.in_features
 
     finetuneClassifier = FinetuneClassifier(in_features=num_features*2, num_tasks=1)
 
     # if stat_mean and stat_std:
-    #     EDMol = RegMeanStdWrapper(model=EDMol, stat_mean=stat_mean, stat_std=stat_std, evaluate=False,
+    #     VisionED = RegMeanStdWrapper(model=VisionED, stat_mean=stat_mean, stat_std=stat_std, evaluate=False,
     #                                  device=device)
 
     # Resume weights
     if args.resume is not None and args.resume != "None":
-        load_flag, resume_desc = load_pretrained_component(EDMol, args.resume, args.model_key, consistency=False,
+        load_flag, resume_desc = load_pretrained_component(VisionED, args.resume, args.model_key, consistency=False,
                                                            logger=None)
         assert load_flag, "error in loading pretrained model {}.".format(args.resume)
         print("[resume description] {}".format(resume_desc))
 
-    model_params_num = cal_torch_model_params(EDMol, unit="M")
-    # print(EDMol)
-    print("EDMol: {}".format(model_params_num))
+    model_params_num = cal_torch_model_params(VisionED, unit="M")
+    # print(VisionED)
+    print("VisionED: {}".format(model_params_num))
 
     # Loss and optimizer
-    optim_params = [{"params": EDMol.parameters()},
+    optim_params = [{"params": VisionED.parameters()},
                     {"params": finetuneClassifier.parameters()},]
 
     optimizer = SGD(optim_params, lr=args.lr, momentum=args.momentum, weight_decay=args.weight_decay)
@@ -292,9 +292,9 @@ def main(args):
     # model with gpu
     if len(device_ids) > 1:
         print("starting multi-gpu.")
-        EDMol = torch.nn.DataParallel(EDMol, device_ids=device_ids).cuda()
+        VisionED = torch.nn.DataParallel(VisionED, device_ids=device_ids).cuda()
     else:
-        EDMol = EDMol.to(device)
+        VisionED = VisionED.to(device)
         finetuneClassifier = finetuneClassifier.to(device)
 
     ########################## train
@@ -313,9 +313,9 @@ def main(args):
     for epoch in range(args.start_epoch, args.epochs):
         tqdm_train_desc, tqdm_eval_train_desc, tqdm_eval_val_desc, tqdm_eval_test_desc = get_tqdm_desc(args.dataset,
                                                                                                        epoch)
-        # if isinstance(EDMol, RegMeanStdWrapper):
-        #     EDMol.set_train()
-        EDMol.train()
+        # if isinstance(VisionED, RegMeanStdWrapper):
+        #     VisionED.set_train()
+        VisionED.train()
         finetuneClassifier.train()
 
         # ================= train one epoch
@@ -335,7 +335,7 @@ def main(args):
 
             sample_num += e_images.shape[0]
 
-            feat1, feat2 = EDMol(e_images), EDMol(s_images)
+            feat1, feat2 = VisionED(e_images), VisionED(s_images)
 
             pair_feat = torch.cat([feat1, feat2], dim=1)
 
@@ -366,7 +366,7 @@ def main(args):
                 if not eval_train:
                     train_loss, train_results, train_data_dict = loss, {eval_metric.upper(): "no evaluate"}, None
                 else:
-                    train_loss, train_results, train_data_dict = evaluate_on_video(model=EDMol, finetuneClassifier=finetuneClassifier,
+                    train_loss, train_results, train_data_dict = evaluate_on_video(model=VisionED, finetuneClassifier=finetuneClassifier,
                                                                                    data_loader=train_dataloader,
                                                                                    criterion=criterion,
                                                                                    device=device,
@@ -374,7 +374,7 @@ def main(args):
                                                                                    task_type=args.task_type,
                                                                                    return_data_dict=True,
                                                                                    tqdm_desc=tqdm_eval_train_desc)
-                val_loss, val_results, val_data_dict = evaluate_on_video(model=EDMol, finetuneClassifier=finetuneClassifier,
+                val_loss, val_results, val_data_dict = evaluate_on_video(model=VisionED, finetuneClassifier=finetuneClassifier,
                                                                          data_loader=valid_dataloader,
                                                                          criterion=criterion, device=device,
                                                                          n_view=args.n_view,
@@ -382,7 +382,7 @@ def main(args):
                                                                          inverse_scale_mean_std=(mean, std),
                                                                          return_data_dict=True,
                                                                          tqdm_desc=tqdm_eval_val_desc)
-                test_loss, test_results, test_data_dict = evaluate_on_video(model=EDMol, finetuneClassifier=finetuneClassifier,
+                test_loss, test_results, test_data_dict = evaluate_on_video(model=VisionED, finetuneClassifier=finetuneClassifier,
                                                                             data_loader=test_dataloader,
                                                                             criterion=criterion, device=device,
                                                                             n_view=args.n_view,
@@ -413,8 +413,8 @@ def main(args):
                     results['final_test_desc'] = test_results
 
                     if args.save_finetune_ckpt == 1:
-                        save_finetune_ckpt(EDMol, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
-                                           "EDMol", lr_scheduler=None, result_dict=results, logger=None)
+                        save_finetune_ckpt(VisionED, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
+                                           "VisionED", lr_scheduler=None, result_dict=results, logger=None)
                         save_finetune_ckpt(FinetuneClassifier, optimizer, round(train_loss, 4), epoch, step, args.log_dir,
                                            "FinetuneClassifier", lr_scheduler=None, result_dict=results, logger=None)
 
@@ -424,9 +424,9 @@ def main(args):
                     if early_stop > patience:
                         break
 
-                if isinstance(EDMol, RegMeanStdWrapper):
-                    EDMol.set_train()
-                EDMol.train()
+                if isinstance(VisionED, RegMeanStdWrapper):
+                    VisionED.set_train()
+                VisionED.train()
 
     print("results: {}\n".format(results))
 
