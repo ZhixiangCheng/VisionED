@@ -1,7 +1,7 @@
 import os
 import sys
 
-sys.path.append("/home/ubuntu/EDMol")
+sys.path.append("/home/ubuntu/VisionED")
 from argparse import ArgumentParser
 import numpy as np
 import sys
@@ -50,7 +50,7 @@ def setup_DDP_mp(init_method, local_rank, rank, world_size, backend="nccl", verb
 
 def parse_args():
     # Parse arguments
-    parser = ArgumentParser(description='PyTorch Implementation of EDMol for Pre-training')
+    parser = ArgumentParser(description='PyTorch Implementation of VisionED for Pre-training')
 
     # basic
     parser.add_argument('--dataroot', type=str, default="~/dataset/pretain", help='data root')
@@ -512,8 +512,8 @@ def main(local_rank, ngpus_per_node, args):
     ########################## load model
     # Load model
     print_only_rank0("add mlp [{}] for descriptor task".format(args.arch))
-    EDMol = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
-    num_features = EDMol.in_features
+    VisionED = EDPredictor(model_name=args.model_name, head_arch="none", num_tasks=None, pretrained=True)
+    num_features = VisionED.in_features
 
     chemicalClassifier = ChemicalClassifier(in_features=num_features, num_tasks=76)
     clusterClassifier = ClusterClassifier(in_features=num_features, num_tasks=100)
@@ -523,18 +523,18 @@ def main(local_rank, ngpus_per_node, args):
 
     # Resume weights
     if args.resume is not None and args.resume != "None":
-        load_flag, resume_desc = load_pretrained_component(EDMol, args.resume, "EDMol", consistency=False)
+        load_flag, resume_desc = load_pretrained_component(VisionED, args.resume, "VisionED", consistency=False)
         assert load_flag, "error in loading pretrained model {}.".format(args.resume)
         print("[resume description] {}".format(resume_desc))
 
-    model_params_num = cal_torch_model_params(EDMol, unit="M")
+    model_params_num = cal_torch_model_params(VisionED, unit="M")
     chemicalClassifier_params_num = cal_torch_model_params(chemicalClassifier, unit="M")
     clusterClassifier_params_num = cal_torch_model_params(clusterClassifier, unit="M")
     maxTypeClassifier_params_num = cal_torch_model_params(maxTypeClassifier, unit="M")
     minTypeClassifier_params_num = cal_torch_model_params(minTypeClassifier, unit="M")
     maxMinValueClassifier_params_num = cal_torch_model_params(maxMinValueClassifier, unit="M")
 
-    print_only_rank0("EDMol: {}".format(model_params_num), logger=logger)
+    print_only_rank0("VisionED: {}".format(model_params_num), logger=logger)
     print_only_rank0("chemicalClassifier: {}".format(chemicalClassifier_params_num), logger=logger)
     print_only_rank0("clusterClassifier_params_num: {}".format(clusterClassifier_params_num), logger=logger)
     print_only_rank0("maxTypeClassifier_params_num: {}".format(maxTypeClassifier_params_num), logger=logger)
@@ -542,7 +542,7 @@ def main(local_rank, ngpus_per_node, args):
     print_only_rank0("maxMinValueClassifier_params_num: {}".format(maxMinValueClassifier_params_num), logger=logger)
 
     # Loss and optimizer
-    optim_params = [{"params": EDMol.parameters()},
+    optim_params = [{"params": VisionED.parameters()},
                     {"params": chemicalClassifier.parameters()},
                     {"params": clusterClassifier.parameters()},
                     {"params": maxTypeClassifier.parameters()},
@@ -551,7 +551,7 @@ def main(local_rank, ngpus_per_node, args):
 
     optimizer = SGD(optim_params, lr=args.lr, momentum=args.momentum, weight_decay=args.weight_decay)
 
-    EDMol = DDP(EDMol.to(device), device_ids=[local_rank], output_device=local_rank, broadcast_buffers=False)
+    VisionED = DDP(VisionED.to(device), device_ids=[local_rank], output_device=local_rank, broadcast_buffers=False)
 
     chemicalClassifier = DDP(chemicalClassifier.to(device), device_ids=[local_rank], output_device=local_rank,
                              broadcast_buffers=False)
@@ -581,7 +581,7 @@ def main(local_rank, ngpus_per_node, args):
         tqdm_train_desc, tqdm_eval_train_desc, tqdm_eval_val_desc, tqdm_eval_test_desc = get_tqdm_desc(args.dataset,
                                                                                                        epoch)
 
-        train_loss = train_one_epoch(model=EDMol, optimizer=optimizer, data_loader=train_dataloader,
+        train_loss = train_one_epoch(model=VisionED, optimizer=optimizer, data_loader=train_dataloader,
                                      chemicalClassifier=chemicalClassifier, clusterClassifier=clusterClassifier,
                                      maxTypeClassifier=maxTypeClassifier,minTypeClassifier=minTypeClassifier,
                                      maxMinValueClassifier=maxMinValueClassifier, criterionL1=criterionL1,
@@ -592,14 +592,14 @@ def main(local_rank, ngpus_per_node, args):
         # print_only_rank0(str(train_loss), logger=logger)
 
         # evaluate
-        # train_loss, train_results, train_data_dict = evaluate_on(model=EDMol, data_loader=train_dataloader,
+        # train_loss, train_results, train_data_dict = evaluate_on(model=VisionED, data_loader=train_dataloader,
         #                                                                criterion=criterion, device=device,
         #                                                                n_view=args.n_view, task_type=args.task_type,
         #                                                                return_data_dict=True,
         #                                                                inverse_scale_mean_std=inverse_scale_mean_std,
         #                                                                tqdm_desc=tqdm_eval_train_desc)
         train_loss, train_results, train_data_dict = train_loss, {eval_metric.upper(): "no evaluate"}, None
-        val_loss, val_results, val_data_dict = evaluate_on(model=EDMol, data_loader=valid_dataloader,
+        val_loss, val_results, val_data_dict = evaluate_on(model=VisionED, data_loader=valid_dataloader,
                                                                  chemicalClassifier=chemicalClassifier,
                                                                  clusterClassifier=clusterClassifier,
                                                                  maxTypeClassifier=maxTypeClassifier,
@@ -612,7 +612,7 @@ def main(local_rank, ngpus_per_node, args):
                                                                  device=device,
                                                                  n_view=args.n_view, task_type=args.task_type,
                                                                  return_data_dict=True, tqdm_desc=tqdm_eval_val_desc)
-        test_loss, test_results, test_data_dict = evaluate_on(model=EDMol, data_loader=test_dataloader,
+        test_loss, test_results, test_data_dict = evaluate_on(model=VisionED, data_loader=test_dataloader,
                                                                     chemicalClassifier=chemicalClassifier,
                                                                     clusterClassifier=clusterClassifier,
                                                                     maxTypeClassifier=maxTypeClassifier,
@@ -634,7 +634,7 @@ def main(local_rank, ngpus_per_node, args):
         print_only_rank0({"dataset": args.dataset, "epoch": epoch, "Loss": train_loss, 'Train': train_result,
                           'Validation': val_data_dict, 'Test': test_data_dict}, logger=logger)
 
-        save_finetune_ckpt(EDMol, optimizer, round(train_loss, 4), epoch, args.log_dir, f"EDMol_{epoch}",
+        save_finetune_ckpt(VisionED, optimizer, round(train_loss, 4), epoch, args.log_dir, f"VisionED_{epoch}",
                            lr_scheduler=None, result_dict=results)
 
         if is_left_better_right(valid_result, results['highest_valid'], standard=valid_select):
@@ -643,7 +643,7 @@ def main(local_rank, ngpus_per_node, args):
             results['final_test'] = test_result
 
             if args.save_finetune_ckpt == 1:
-                save_finetune_ckpt(EDMol, optimizer, round(train_loss, 4), epoch, args.log_dir, "valid_best",
+                save_finetune_ckpt(VisionED, optimizer, round(train_loss, 4), epoch, args.log_dir, "valid_best",
                                    lr_scheduler=None, result_dict=results)
 
             early_stop = 0
@@ -660,3 +660,4 @@ if __name__ == '__main__':
     args = parse_args()
     args.world_size = args.ngpus_per_node * args.nodes
     mp.spawn(main, nprocs=args.ngpus_per_node, args=(args.ngpus_per_node, args))
+
