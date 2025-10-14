@@ -12,7 +12,7 @@ Official PyTorch-based implementation of Paper: **"Electron density image–driv
 - [🚀 Pipeline](#-pipeline)
   - [Stage 1: ED Image Generate](#stage-1-ed-image-generate)
   - [Stage 2: ESSOR Descriptor Generate](#stage-2-essor-descriptor-generate)
-  - [Stage 3: Pre-training of EDMol](#stage-3-pre-training-of-edmol)
+  - [Stage 3: Pre-training of VisionED](#stage-3-pre-training-of-VisionED)
   - [Stage 4: Fine-tuning on OPVs and Optical Dataset](#stage-4-finetuning-on-opvs-and-optical-dataset)
 
 ## ✨ News
@@ -20,16 +20,16 @@ Official PyTorch-based implementation of Paper: **"Electron density image–driv
 
 
 ## 🧪 Summary
-In this work, we establish ED images as a unified, physically informative representation for organic materials modeling. By capturing electron distributions, ED images enable the model to learn electron-level molecular representations, which can be broadly applied to a variety of property prediction tasks in organic molecules. Building upon ED images, we propose EDMol, a transformer-based framework trained with self-supervised quantum-aware objectives. 
+In this work, we establish ED images as a unified, physically informative representation for organic materials modeling. By capturing electron distributions, ED images enable the model to learn electron-level molecular representations, which can be broadly applied to a variety of property prediction tasks in organic molecules. Building upon ED images, we propose VisionED, a transformer-based framework trained with self-supervised quantum-aware objectives. 
 
 We make four key contributions:
 - **Image-based ED Representation**: We construct a large-scale dataset of 2 million 6-view ED images.
 - **ESSOR Descriptor**: We propose a descriptor set named ESSOR, which encompasses five categories, including **E**lectronic, **S**hape, E**S**P, **O**rbital, and Ene**r**gy.
-- **EDMol**: To fully leverage electron density information at multiple quantum scales, we introduce EDMol. 
-- **Screen on Organic Materials**: EDMol offers practical value in virtual screening of OPV candidates.
+- **VisionED**: To fully leverage electron density information at multiple quantum scales, we introduce VisionED. 
+- **Screen on Organic Materials**: VisionED offers practical value in virtual screening of OPV candidates.
 
 <p align="center">
-  <img src="assets/EDMol_Fig1.svg" width="800">
+  <img src="assets/VisionED_Fig1.svg" width="800">
 </p>
 
 
@@ -44,8 +44,8 @@ We make four key contributions:
 #### 2. Conda Environment Setup
 ```bash
 # Create conda environment
-conda create -n EDMol python=3.9
-conda activate EDMol
+conda create -n VisionED python=3.9
+conda activate VisionED
 
 # Install dependencies
 pip install rdkit
@@ -99,7 +99,7 @@ We use PyMOL[<sup>2</sup>](#ref2) to render ED image. You can get it for free fr
 python data_preprocess/ESSOR/smiles2ed.py
 ```
 
-The ED images constructed by EDMol is as follows:
+The ED images constructed by VisionED is as follows:
 <details>
   <summary>Click here to watch the ED images!</summary>
 
@@ -123,9 +123,9 @@ python data_preprocess/ESSOR/process_ESSOR.py
 ```
 
 
-## Stage3: Pre-training of EDMol
+## Stage3: Pre-training of VisionED
 
-For example, you can use the following command to pretrain EDMol:
+For example, you can use the following command to pretrain VisionED:
 
 ```bash
 python pretrain.py \
@@ -142,10 +142,10 @@ python pretrain.py \
 --log_dir ./logs/
 ```
 
-We provide the weight files of the pre-trained EDMol as follows:
+We provide the weight files of the pre-trained VisionED as follows:
 | Name             | Download link                                                                                              | Description                                                  |
 | ---------------- |------------------------------------------------------------------------------------------------------------| ------------------------------------------------------------ |
-| EDMol | [📥Download](https://drive.google.com/file/d/1JethOqU4wcsFWlZxsuQ_ta3TREHPdnqN/view?usp=drive_link) | EDDMol is trained  on 2 million ED oimages |
+| VisionED | [📥Download](https://drive.google.com/file/d/1JethOqU4wcsFWlZxsuQ_ta3TREHPdnqN/view?usp=drive_link) | EDDMol is trained  on 2 million ED oimages |
 
 
 
@@ -160,7 +160,7 @@ All downstream task ED images data is publicly accessible:
 | HOPV15      | 4        | 1     | [[OneDrive](https://drive.google.com/file/d/1b5XTuM9RYkuByqPQze5N7Nu2nHRO44vl/view?usp=drive_link)] |
 | Deep4Chem   | 4        | 1     | [[OneDrive](https://drive.google.com/file/d/1j3sheTmhjESQJbfKWMLEH02XArfWFVMk/view?usp=drive_link)] |
 
-For example, you can use the following command to finetune EDMol:
+For example, you can use the following command to finetune VisionED:
 
 ```bash
 # run on OPEP2 dataset
@@ -172,7 +172,7 @@ python finetune_opep2.py
 --lr 5e-03 \
 --epochs 25 \
 --arch arch1 \
---resume ./ckpts/prerain/EDMol.pth \
+--resume ./ckpts/prerain/VisionED.pth \
 --task_type regression \
 --seed 0 \
 --runseed 0 \
