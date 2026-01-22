@@ -1,5 +1,5 @@
 # Electron density image–driven foundation models for organic materials property prediction
-Official PyTorch-based implementation of Paper: **"Electron density image–driven foundation models for organic materials property prediction"**
+Official PyTorch-based implementation of Paper: **"An electron density image-derived foundation model for scientific material discovery"**
 
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?logo=PyTorch&logoColor=white)](https://pytorch.org/)
@@ -23,7 +23,7 @@ Official PyTorch-based implementation of Paper: **"Electron density image–driv
 In this work, we establish ED images as a unified, physically informative representation for organic materials modeling. By capturing electron distributions, ED images enable the model to learn electron-level molecular representations, which can be broadly applied to a variety of property prediction tasks in organic molecules. Building upon ED images, we propose VisionED, a transformer-based framework trained with self-supervised quantum-aware objectives. 
 
 We make four key contributions:
-- **Image-based ED Representation**: We construct a large-scale dataset of 2 million 6-view ED images.
+- **Image-based ED Representation**: We construct a large-scale dataset of 2 million 6-shot ED images.
 - **ESSOR Descriptor**: We propose a descriptor set named ESSOR, which encompasses five categories, including **E**lectronic, **S**hape, E**S**P, **O**rbital, and Ene**r**gy.
 - **VisionED**: To fully leverage electron density information at multiple quantum scales, we introduce VisionED. 
 - **Screen on Organic Materials**: VisionED offers practical value in virtual screening of OPV candidates.
