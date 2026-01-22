@@ -145,7 +145,7 @@ python pretrain.py \
 We provide the weight files of the pre-trained VisionED as follows:
 | Name             | Download link                                                                                              | Description                                                  |
 | ---------------- |------------------------------------------------------------------------------------------------------------| ------------------------------------------------------------ |
-| VisionED | [📥Download](https://drive.google.com/file/d/1JethOqU4wcsFWlZxsuQ_ta3TREHPdnqN/view?usp=drive_link) | EDDMol is trained  on 2 million ED oimages |
+| VisionED | [📥Download](https://drive.google.com/file/d/1JethOqU4wcsFWlZxsuQ_ta3TREHPdnqN/view?usp=drive_link) | EDDMol is trained  on 2 million ED images |
 
 
 
