@@ -29,7 +29,7 @@ We make four key contributions:
 - **Screen on Organic Materials**: VisionED offers practical value in virtual screening of OPV candidates.
 
 <p align="center">
-  <img src="assets/VisionED_Fig1.svg" width="800">
+  <img src="assets/fig1.svg" width="800">
 </p>
 
 
