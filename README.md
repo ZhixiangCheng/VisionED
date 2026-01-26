@@ -1,5 +1,5 @@
-# Electron density image–derived foundation model for organic materials property prediction
-Official PyTorch-based implementation of Paper: **"Electron density image–derived foundation model for organic materials property prediction"**
+# Physics-Informed Self-Supervised Learning on Efficient Electron-Density Images for Organic Material Property Prediction
+Official PyTorch-based implementation of Paper: **"Physics-Informed Self-Supervised Learning on Efficient Electron-Density Images for Organic Material Property Prediction"**
 
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?logo=PyTorch&logoColor=white)](https://pytorch.org/)
