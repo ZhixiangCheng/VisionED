@@ -1,4 +1,4 @@
-# Physics-Informed Self-Supervised Learning on Efficient Electron-Density Images for Organic Material Property Prediction
+# Physics-Informed Pre-training on Efficient Electron-Density Images for Organic Material Property Prediction
 Official PyTorch-based implementation of Paper: **"Physics-Informed Self-Supervised Learning on Efficient Electron-Density Images for Organic Material Property Prediction"**
 
 
@@ -16,6 +16,7 @@ Official PyTorch-based implementation of Paper: **"Physics-Informed Self-Supervi
   - [Stage 4: Fine-tuning on OPVs and Optical Dataset](#stage-4-finetuning-on-opvs-and-optical-dataset)
 
 ## ✨ News
+**[2026/05/1]** VisionED is accepted at ICML 2026.
 **[2025/10/11]** Repository installation completed.
 
 
