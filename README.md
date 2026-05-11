@@ -17,6 +17,7 @@ Official PyTorch-based implementation of Paper: **"Physics-Informed Self-Supervi
 
 ## ✨ News
 **[2026/05/1]** VisionED is accepted at ICML 2026.
+
 **[2025/10/11]** Repository installation completed.
 
 
